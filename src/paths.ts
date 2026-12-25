@@ -75,8 +75,26 @@ export function redactUrl(url: string, redact: (path: string) => string = redact
 
 /** Exact path or prefix through the first `*`, which matches the rest of the address. */
 export function isPathExcluded(path: string, patterns: readonly string[] = []): boolean {
+  const normalize = (value: string): string => {
+    let end = value.length;
+    while (end > 1 && value[end - 1] === "/") end--;
+    return value.slice(0, end).toLowerCase();
+  };
+  const decoded = (value: string): string => {
+    for (let i = 0; i < 3; i++) {
+      let next: string;
+      try { next = decodeURIComponent(value); } catch { next = decode(value); }
+      if (next === value) break;
+      value = next;
+    }
+    return normalize(value);
+  };
+  const paths = [normalize(path), decoded(path)];
   return patterns.some((pattern) => {
-    const star = pattern.indexOf("*");
-    return star === -1 ? path === pattern : path.startsWith(pattern.slice(0, star));
+    return [normalize(pattern), decoded(pattern)].some((p) => {
+      const star = p.indexOf("*");
+      return paths.some((path) => star === -1 ? path === p
+        : path.startsWith(p.slice(0, star)) || path === normalize(p.slice(0, star)));
+    });
   });
 }

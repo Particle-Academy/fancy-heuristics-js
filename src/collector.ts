@@ -95,8 +95,15 @@ export function createCollector(opts: CollectorOptions): Collector {
     prepare(batch) {
       // Check at every actual send, including retries after SPA navigation.
       if (excluded(path())) return undefined;
-      if (opts.redactPaths === false || batch.context?.referrer === undefined) return batch;
-      const safe = { ...batch, context: { ...batch.context, referrer: redactUrl(batch.context.referrer, redact) } };
+      if (batch.context?.referrer === undefined) return batch;
+      let excludedReferrer = false;
+      const referrer = redactUrl(batch.context.referrer, (p) => {
+        if (excluded(p)) { excludedReferrer = true; return "/"; }
+        return opts.redactPaths === false ? p : redact(p);
+      });
+      const context = { ...batch.context };
+      context.referrer = excludedReferrer ? referrer : opts.redactPaths === false ? batch.context.referrer : referrer;
+      const safe = { ...batch, context };
       return excluded(path()) ? undefined : safe;
     },
   });

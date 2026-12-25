@@ -63,7 +63,10 @@ collector.start();
   distinguish SPA views.
 - **Exclude sensitive pages explicitly.** `excludePaths: ["/reset-password/*"]`
   stops every send, including buffered retries after SPA navigation. `*` matches
-  the rest of the address; a path without it is exact and case-sensitive.
+  the rest of the address; a path without it must match in full. Matching ignores
+  case/trailing slashes and checks raw and decoded paths/patterns. `/a/*` also
+  covers `/a`. Excluded referrers retain only their origin for any host, even
+  with redaction off or a custom function.
   Script attributes: `data-redact-paths="false"` and
   `data-exclude-paths="/a/*, /b/*"`.
 - Random codes made only of lower-case letters, or shorter than 12 characters,

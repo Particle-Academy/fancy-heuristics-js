@@ -162,3 +162,34 @@ test("exclusions stay effective when redaction is disabled and literal exclusion
     assert.equal(b.events()[0]?.path, "/private-allowed");
   } finally { b.close(); }
 });
+
+test("an excluded referrer keeps only its origin for any host and every redaction option", () => {
+  for (const enabled of [true, false, (path: string) => { if (path.includes("private")) throw new Error("must not use custom policy here"); return path; }]) {
+    for (const origin of ["https://example.com", "https://other.example.com:8443"]) {
+    const b = browser("/ordinary", origin + "/private/opaque-lowercase-code?secret=example#example");
+    try {
+      const c = b.collector({ redactPaths: enabled, excludePaths: ["/private/*"] }); c.start(); c.flush();
+      assert.equal(b.events()[0]?.path, "/ordinary");
+      assert.equal(b.sent[0]?.context?.referrer, origin + "/");
+      assert.ok(!JSON.stringify(b.sent).includes("opaque-lowercase-code"));
+    } finally { b.close(); }
+    }
+  }
+});
+
+test("ASCII-encoded excluded prefixes cannot send", () => {
+  const b = browser("/%70rivate%2Fopaque-code");
+  try {
+    const c = b.collector({ excludePaths: ["/private/*"] }); c.start(); c.flush();
+    assert.equal(b.attempts(), 0);
+  } finally { b.close(); }
+});
+
+test("exclusions ignore case and trailing slash, cover wildcard roots, and accept raw or encoded patterns", () => {
+  for (const [path, pattern] of [["/PRIVATE/", "/private/*"], ["/private", "/PRIVATE/"],
+    ["/private/code", "/%70RIVATE/*"], ["/%70rivate%2Fcode", "/PRIVATE/*"]]) {
+    const b = browser(path!);
+    try { const c = b.collector({ excludePaths: [pattern!] }); c.start(); c.flush(); assert.equal(b.attempts(), 0, `${path} ${pattern}`); }
+    finally { b.close(); }
+  }
+});

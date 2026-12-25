@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   send, including retries after SPA navigation. A failing policy sends no raw
   fallback. Keep real path comparisons for view identity. Browser globals omit
   the optional agent-bus import; npm keeps it.
+  Excluded referrers retain only their origin on later allowed pages. Exclusions
+  check raw/decoded forms, ignore case/trailing slashes and cover wildcard roots.
 
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.
 

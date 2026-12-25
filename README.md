@@ -124,7 +124,10 @@ drops its batch. Neither sends a raw fallback.
 patterns and the path component of referrers. `redactPaths: false` restores raw
 address fields. `excludePaths: ["/reset-password/*", "/private/*"]` suppresses
 all collector requests on those pages, checked again for every send/retry after
-SPA navigation. Without `*`, an exclusion is exact and case-sensitive.
+SPA navigation. Matching ignores case and trailing slashes and checks both raw
+and decoded paths/patterns. `/reset-password/*` also covers `/reset-password`
+itself. Without `*`, the whole path must match. An excluded referrer retains only
+its origin, for any host, even with redaction off or a custom function.
 
 Random codes made only of lower-case letters, or shorter than 12 characters,
 look like ordinary names unless a telling word comes before them. Use
