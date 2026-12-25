@@ -21,6 +21,7 @@ export default defineConfig([
     entry: { "fancy-heuristics.global": "src/global.ts" },
     format: ["iife"],
     globalName: "FancyHeuristics",
+    define: { __FANCY_HEURISTICS_AGENT_BUS__: "false" },
     minify: true,
     sourcemap: true,
     platform: "browser",

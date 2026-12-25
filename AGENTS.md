@@ -55,6 +55,22 @@ collector.start();
 
 ## Traps
 
+- **Address privacy defaults on.** `redactPath` and `redactUrl` are exported.
+  `redactPaths` accepts `true` (default), a replacement path function, or `false`.
+  It covers every event's path, route patterns and the referrer's path; URL
+  redaction also strips query, fragment and credentials. A throwing policy
+  discards the event/batch without sending raw addresses. Real paths still
+  distinguish SPA views.
+- **Exclude sensitive pages explicitly.** `excludePaths: ["/reset-password/*"]`
+  stops every send, including buffered retries after SPA navigation. `*` matches
+  the rest of the address; a path without it is exact and case-sensitive.
+  Script attributes: `data-redact-paths="false"` and
+  `data-exclude-paths="/a/*, /b/*"`.
+- Random codes made only of lower-case letters, or shorter than 12 characters,
+  look like ordinary names unless a telling word comes before them. Use
+  `excludePaths` for such addresses. Use `Referrer-Policy: no-referrer` on
+  sensitive pages too; the browser can send an address in its own headers.
+
 - **Consent is denied by default.** Leave `consent` out and nothing is collected
   until `setConsent(true)`; development builds warn once.
 - **The server must be fancy-heuristics 0.6+.** An older server still stores
@@ -62,7 +78,8 @@ collector.start();
 - `endpoint` is a base URL; do not include `/collect`.
 - `data-testid` is not used for labels, and form values are never read.
 - Agent and flow activity is recorded as `agent.act` only when
-  `@particle-academy/fancy-auto-common` resolves at runtime.
+  `@particle-academy/fancy-auto-common` resolves at runtime in the npm build.
+  The browser global omits this optional import entirely.
 
 ## When you build with this kit
 

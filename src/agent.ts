@@ -8,6 +8,7 @@
  */
 import { buildEvent } from "./events.ts";
 import type { EventProps, EventTarget2, HeuristicsEventV2 } from "./types.ts";
+declare const __FANCY_HEURISTICS_AGENT_BUS__: boolean;
 
 /** The slice of the AutoActivityEvent shape we consume. */
 interface AutoActivityEventLike {
@@ -116,6 +117,8 @@ export async function tapAgentActivity(opts: AgentTapOptions): Promise<Unsubscri
  * runtime-only, optional dependency.
  */
 async function defaultLoad(): Promise<AutoCommonModule | undefined> {
+  // Browser-only builds erase the optional import; npm keeps the lazy peer.
+  if (typeof __FANCY_HEURISTICS_AGENT_BUS__ !== "undefined" && !__FANCY_HEURISTICS_AGENT_BUS__) return undefined;
   const spec = "@particle-academy/fancy-auto-common";
   try {
     const mod = (await import(/* @vite-ignore */ spec)) as Partial<AutoCommonModule>;

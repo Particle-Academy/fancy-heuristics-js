@@ -177,6 +177,10 @@ export interface TrackConfig {
 }
 
 export interface CollectorOptions {
+  /** Path privacy rule. Defaults to true; a callback replaces it; false disables it. */
+  redactPaths?: import("./paths.ts").PathRedaction;
+  /** Exact paths or prefixes ending in `*` on which no request may be sent. */
+  excludePaths?: readonly string[];
   /** Identifies the site to the ingestion endpoint. */
   siteKey: string;
   /** Base URL, e.g. "https://host/heuristics". `/collect` is appended on flush. */

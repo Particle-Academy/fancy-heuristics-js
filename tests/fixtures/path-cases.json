@@ -1,0 +1,354 @@
+{
+    "paths": [
+        {
+            "in": "/",
+            "out": "/"
+        },
+        {
+            "in": "",
+            "out": ""
+        },
+        {
+            "in": "/about",
+            "out": "/about"
+        },
+        {
+            "in": "/orders/123",
+            "out": "/orders/123"
+        },
+        {
+            "in": "/orders/20261225123456789",
+            "out": "/orders/20261225123456789"
+        },
+        {
+            "in": "/blog/2026/12/a-long-ordinary-post-title-about-gardens",
+            "out": "/blog/2026/12/a-long-ordinary-post-title-about-gardens"
+        },
+        {
+            "in": "/docs/getting-started/internationalization",
+            "out": "/docs/getting-started/internationalization"
+        },
+        {
+            "in": "/wiki/World_War_2_Overview",
+            "out": "/wiki/World_War_2_Overview"
+        },
+        {
+            "in": "/components/ReactFancyDataGrid",
+            "out": "/components/ReactFancyDataGrid"
+        },
+        {
+            "in": "/packages/fancy-heuristics-js",
+            "out": "/packages/fancy-heuristics-js"
+        },
+        {
+            "in": "/r/caf%C3%A9-au-lait",
+            "out": "/r/caf%C3%A9-au-lait"
+        },
+        {
+            "in": "/r/%E6%97%A5%E6%9C%AC%E8%AA%9E",
+            "out": "/r/%E6%97%A5%E6%9C%AC%E8%AA%9E"
+        },
+        {
+            "in": "/r/日本語のページ",
+            "out": "/r/日本語のページ"
+        },
+        {
+            "in": "/orders/:id",
+            "out": "/orders/:id"
+        },
+        {
+            "in": "/share/{code}",
+            "out": "/share/{code}"
+        },
+        {
+            "in": "/invite/[token]",
+            "out": "/invite/[token]"
+        },
+        {
+            "in": "/reset-password",
+            "out": "/reset-password"
+        },
+        {
+            "in": "/releases/v5.72.1",
+            "out": "/releases/v5.72.1"
+        },
+        {
+            "in": "/account/9f2c4e7a1b3d5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8",
+            "out": "/account/:token"
+        },
+        {
+            "in": "/reset-password/9f2c4e7a1b3d5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8",
+            "out": "/reset-password/:token"
+        },
+        {
+            "in": "/invites/accept/k7Pq2",
+            "out": "/invites/accept/:token"
+        },
+        {
+            "in": "/verify/482913",
+            "out": "/verify/:token"
+        },
+        {
+            "in": "/email/verify/42/9f2c4e7a1b3d5f60718293a4b5c6d7e8f90a1b2c",
+            "out": "/email/verify/:token/:token"
+        },
+        {
+            "in": "/password/email/sent",
+            "out": "/password/email/sent"
+        },
+        {
+            "in": "/password/ab12/edit",
+            "out": "/password/:token/edit"
+        },
+        {
+            "in": "/Reset-Password/abc",
+            "out": "/Reset-Password/:token"
+        },
+        {
+            "in": "/notifications/project-creation/aZ3kQ9xV7mB2nL5pR8tW",
+            "out": "/notifications/project-creation/:token"
+        },
+        {
+            "in": "/i/aZkQxVmBnLpRtWcYdF",
+            "out": "/i/:token"
+        },
+        {
+            "in": "/i/aB3-dE9_xK2mN7pQ-4rS",
+            "out": "/i/:token"
+        },
+        {
+            "in": "/open/eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.dBjftJeZ4CVP",
+            "out": "/open/:token"
+        },
+        {
+            "in": "/p/01KYWM29H98CF1ZXRV8BQ4C5MR",
+            "out": "/p/:token"
+        },
+        {
+            "in": "/users/550e8400-e29b-41d4-a716-446655440000",
+            "out": "/users/:token"
+        },
+        {
+            "in": "/users/550E8400-E29B-41D4-A716-446655440000/edit",
+            "out": "/users/:token/edit"
+        },
+        {
+            "in": "/posts/my-first-post-3f9a8b2c1d4e5f60",
+            "out": "/posts/:token"
+        },
+        {
+            "in": "/people/someone@example.com",
+            "out": "/people/:token"
+        },
+        {
+            "in": "/people/someone%40example.com/edit",
+            "out": "/people/:token/edit"
+        },
+        {
+            "in": "/reset-password/abc/",
+            "out": "/reset-password/:token/"
+        },
+        {
+            "in": "//reset-password//abc",
+            "out": "//reset-password//:token"
+        },
+        {
+            "in": "reset-password/abc",
+            "out": "reset-password/:token"
+        },
+        {
+            "in": "/invite/:token",
+            "out": "/invite/:token"
+        },
+        {
+            "in": "/invite/日本",
+            "out": "/invite/:token"
+        },
+        {
+            "in": "/x/abcdefghijk1",
+            "out": "/x/abcdefghijk1"
+        },
+        {
+            "in": "/x/a1b2c3d4e5f",
+            "out": "/x/a1b2c3d4e5f"
+        },
+        {
+            "in": "/x/a1b2c3d4e5f6",
+            "out": "/x/:token"
+        },
+        {
+            "in": "/x/ABCDEFGHIJKLMNOP",
+            "out": "/x/ABCDEFGHIJKLMNOP"
+        },
+        {
+            "in": "/x/ABCDEFGHIJKLMNO1",
+            "out": "/x/:token"
+        },
+        {
+            "in": "/x/aaaaaaaaaaaaaaa1",
+            "out": "/x/:token"
+        },
+        {
+            "in": "/x/aaaaaaaaaaaaaa1",
+            "out": "/x/aaaaaaaaaaaaaa1"
+        },
+        {
+            "in": "/x/iPhone15ProMax",
+            "out": "/x/:token"
+        },
+        {
+            "in": "/x/a%2Fb%2Fc%2Fd1e2f3g4h5i6",
+            "out": "/x/:token"
+        },
+        {
+            "in": "/x/:abc-def",
+            "out": "/x/:abc-def"
+        },
+        {
+            "in": "/x/{a b}",
+            "out": "/x/{a b}"
+        },
+        {
+            "in": "/tokens/new/abc",
+            "out": "/tokens/new/:token"
+        },
+        {
+            "in": "/%72eset-password/abc",
+            "out": "/%72eset-password/:token"
+        },
+        {
+            "in": "/reset%2Dpassword/abc",
+            "out": "/reset%2Dpassword/:token"
+        },
+        {
+            "in": "/r/%61%5A%33%6B%51%39%78%56%37%6D%42%32%6E%4C%35%70%52%38%74%57",
+            "out": "/r/:token"
+        },
+        {
+            "in": "/%2572eset-password/abc",
+            "out": "/%2572eset-password/:token"
+        },
+        {
+            "in": "/%25252572eset-password/abc",
+            "out": "/%25252572eset-password/abc"
+        },
+        {
+            "in": "/reset-password%2Fabc/next",
+            "out": "/:token/:token"
+        },
+        {
+            "in": "/a%2Fb/c",
+            "out": "/a%2Fb/c"
+        },
+        {
+            "in": "/reset_password/abc",
+            "out": "/reset_password/:token"
+        },
+        {
+            "in": "/resetPassword/abc",
+            "out": "/resetPassword/:token"
+        },
+        {
+            "in": "/reset-password.php/abc",
+            "out": "/reset-password.php/:token"
+        },
+        {
+            "in": "/reset/MQ/c5x-9f2c4e7a1b3d5f607182",
+            "out": "/reset/:token/:token"
+        },
+        {
+            "in": "/invite/%E6%97%A5",
+            "out": "/invite/:token"
+        },
+        {
+            "in": "/x/100%25-off",
+            "out": "/x/100%25-off"
+        },
+        {
+            "in": "/x/%zz%4",
+            "out": "/x/%zz%4"
+        },
+        {
+            "in": "/verify%20email/abc",
+            "out": "/verify%20email/abc"
+        },
+        {
+            "in": "/x/%0Aabc",
+            "out": "/x/%0Aabc"
+        },
+        {
+            "in": "/invite/%3Atoken",
+            "out": "/invite/%3Atoken"
+        },
+        {
+            "in": "/blog/how-to-reset-your-router/comments",
+            "out": "/blog/how-to-reset-your-router/comments"
+        },
+        {
+            "in": "/accept_invitation/abc",
+            "out": "/accept_invitation/:token"
+        },
+        {
+            "in": "/share.html",
+            "out": "/share.html"
+        }
+    ],
+    "urls": [
+        {
+            "in": "https://app.example.com/reset-password/9f2c4e7a1b3d5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8?email=a%40b.c#x",
+            "out": "https://app.example.com/reset-password/:token"
+        },
+        {
+            "in": "https://user:pass@app.example.com/docs",
+            "out": "https://app.example.com/docs"
+        },
+        {
+            "in": "https://www.google.com/search?q=fancy",
+            "out": "https://www.google.com/search"
+        },
+        {
+            "in": "https://example.com/",
+            "out": "https://example.com/"
+        },
+        {
+            "in": "https://example.com",
+            "out": "https://example.com"
+        },
+        {
+            "in": "https://example.com?x=1",
+            "out": "https://example.com"
+        },
+        {
+            "in": "android-app://com.example.reader/",
+            "out": "android-app://com.example.reader/"
+        },
+        {
+            "in": "/invite/abc",
+            "out": "/invite/:token"
+        },
+        {
+            "in": "//example.com/invite/abc",
+            "out": "//example.com/invite/:token"
+        },
+        {
+            "in": "HTTPS://Example.com:8443/invite/abc",
+            "out": "HTTPS://Example.com:8443/invite/:token"
+        },
+        {
+            "in": "https://u@v@example.com/a",
+            "out": "https://example.com/a"
+        },
+        {
+            "in": "",
+            "out": ""
+        },
+        {
+            "in": "not a url",
+            "out": "not a url"
+        },
+        {
+            "in": "mailto:someone@example.com",
+            "out": ":token"
+        }
+    ]
+}

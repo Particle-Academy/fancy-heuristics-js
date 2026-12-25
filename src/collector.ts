@@ -23,6 +23,7 @@ import { buildContext } from "./context.ts";
 import { MAX_TITLE, buildEvent, scrollPercent } from "./events.ts";
 import { resolveSessionId } from "./session.ts";
 import { resolveTarget } from "./target.ts";
+import { isPathExcluded, redactPath, redactUrl } from "./paths.ts";
 import type {
   Actor,
   CollectLevel,
@@ -73,6 +74,13 @@ export function createCollector(opts: CollectorOptions): Collector {
   const idleMs = opts.idleMs ?? DEFAULT_IDLE_MS;
   const engageEmitMs = opts.engageEmitMs ?? DEFAULT_ENGAGE_EMIT_MS;
   const now: () => number = opts.now ?? (() => Date.now());
+  const policy = typeof opts.redactPaths === "function" ? opts.redactPaths : opts.redactPaths === false ? (p: string) => p : redactPath;
+  const redact = (p: string): string => {
+    const safe = policy(p);
+    if (typeof safe !== "string") throw new TypeError("A path policy must return a string.");
+    return safe;
+  };
+  const excluded = (p: string): boolean => isPathExcluded(p, opts.excludePaths);
 
   const sessionId = resolveSessionId();
   // Once-per-session acquisition/audience context — built here so a non-browser
@@ -84,6 +92,13 @@ export function createCollector(opts: CollectorOptions): Collector {
     sessionId,
     now,
     ...(context !== undefined ? { context } : {}),
+    prepare(batch) {
+      // Check at every actual send, including retries after SPA navigation.
+      if (excluded(path())) return undefined;
+      if (opts.redactPaths === false || batch.context?.referrer === undefined) return batch;
+      const safe = { ...batch, context: { ...batch.context, referrer: redactUrl(batch.context.referrer, redact) } };
+      return excluded(path()) ? undefined : safe;
+    },
   });
 
   // ── lifecycle state ──────────────────────────────────────────────────────
@@ -122,7 +137,17 @@ export function createCollector(opts: CollectorOptions): Collector {
     typeof document === "undefined" || !document || document.visibilityState !== "hidden";
 
   const emit = (e: HeuristicsEventV2): void => {
-    if (attached) buffer.add(e);
+    if (!attached || excluded(path()) || excluded(e.path)) return;
+    try {
+      const safe = { ...e, path: redact(e.path) };
+      if (typeof safe.path !== "string") return;
+      if (e.route?.pattern !== undefined) {
+        const pattern = redact(e.route.pattern);
+        if (typeof pattern !== "string") return;
+        safe.route = { ...e.route, pattern: pattern.slice(0, 255) };
+      }
+      buffer.add(safe);
+    } catch { /* Policy errors discard this event, never raw-path fallback. */ }
   };
 
   const route = (): RouteInfo | undefined => {
@@ -132,7 +157,7 @@ export function createCollector(opts: CollectorOptions): Collector {
       if (!r) return undefined;
       const out: RouteInfo = {};
       if (typeof r.name === "string" && r.name) out.name = r.name.slice(0, MAX_ROUTE);
-      if (typeof r.pattern === "string" && r.pattern) out.pattern = r.pattern.slice(0, 255);
+      if (typeof r.pattern === "string" && r.pattern) out.pattern = r.pattern;
       return out.name || out.pattern ? out : undefined;
     } catch {
       return undefined;

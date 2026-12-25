@@ -27,6 +27,8 @@ export interface BufferOptions {
   send?: SendFn;
   /** Clock for `sentAt`. Defaults to `Date.now`. */
   now?: () => number;
+  /** Internal send boundary: undefined discards a batch instead of transmitting it. */
+  prepare?: (batch: CollectBatchV2) => CollectBatchV2 | undefined;
 }
 
 export class EventBuffer {
@@ -37,6 +39,7 @@ export class EventBuffer {
   private readonly sessionId: string;
   private readonly send: SendFn;
   private readonly now: () => number;
+  private readonly prepare: BufferOptions["prepare"];
   /** Pending once-per-session context; cleared once a batch carrying it is sent. */
   private context: SessionContext | undefined;
 
@@ -47,6 +50,7 @@ export class EventBuffer {
     this.context = opts.context;
     this.send = opts.send ?? defaultSend;
     this.now = opts.now ?? (() => Date.now());
+    this.prepare = opts.prepare;
   }
 
   /** Queue one event for the next flush. */
@@ -99,6 +103,16 @@ export class EventBuffer {
   }
 
   private ship(batch: CollectBatchV2): boolean {
+    if (this.prepare) {
+      try {
+        const safe = this.prepare(batch);
+        if (safe === undefined) return true;
+        batch = safe;
+      } catch {
+        // A privacy-policy failure discards, never retries raw data.
+        return true;
+      }
+    }
     try {
       return this.send(this.url, JSON.stringify(batch));
     } catch {

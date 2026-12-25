@@ -8,6 +8,7 @@
  * for a `<script>`-tag auto-init.
  */
 export { createCollector, describeTarget } from "./collector.ts";
+export { redactPath, redactUrl, isPathExcluded, SECRET_WORDS, type PathRedaction } from "./paths.ts";
 export { resolveTarget, type ResolveTargetOptions } from "./target.ts";
 export { CORE_NAMES, kindForName } from "./names.ts";
 export {

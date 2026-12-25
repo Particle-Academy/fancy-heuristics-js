@@ -93,6 +93,8 @@ So a click on the radio's Play button records
 | `track` | from `collect` | Per-signal override: `{ pageview, dwell, click, scroll, pointer, agent }`. |
 | `consent` | **denied** | `true` / `"granted"` or a callback returning `true` grants it. Anything else (including leaving it out) attaches nothing and sends nothing until `setConsent(true)`, with one development-only warning. |
 | `route` | none | `() => ({ name?, pattern? })` for the current location. |
+| `redactPaths` | `true` | Redact event paths, route patterns and referrer paths. A function replaces the rule; `false` disables redaction. |
+| `excludePaths` | `[]` | Exact paths or prefixes ending in `*`, such as `/reset-password/*`. Collection sends nothing on an excluded page, including buffered retries. |
 | `title` | `document.title` | `() => string` for the current view. Bounded to 120 characters. |
 | `labels` | `"control"` | `"none"` records no accessible names. |
 | `spa` | `true` | Detect single-page navigations. |
@@ -104,6 +106,36 @@ So a click on the radio's Play button records
 | `scrollThrottleMs` | `200` | Scroll-sample throttle. |
 
 ## `<script>`-tag embed
+
+### Address privacy
+
+By default, `redactPath` replaces secret-looking path segments with `:token`.
+It recognizes telling words such as `reset-password`, encoded variants, email
+addresses and random-looking values. Ordinary names retain their spelling;
+route placeholders remain readable. `redactUrl` also removes the referrer's
+query string, fragment and credentials. Both functions are exported.
+
+The rule applies to every event family and host route pattern. Navigation
+compares the real pathname, so two distinct token pages still count as two
+views. A throwing policy drops the affected event; a referrer policy failure
+drops its batch. Neither sends a raw fallback.
+
+`redactPaths: path => yourPolicy(path)` replaces the rule for paths, route
+patterns and the path component of referrers. `redactPaths: false` restores raw
+address fields. `excludePaths: ["/reset-password/*", "/private/*"]` suppresses
+all collector requests on those pages, checked again for every send/retry after
+SPA navigation. Without `*`, an exclusion is exact and case-sensitive.
+
+Random codes made only of lower-case letters, or shorter than 12 characters,
+look like ordinary names unless a telling word comes before them. Use
+`excludePaths` for such addresses. This rule does not inspect titles, host
+metadata or arbitrary custom properties. Set `Referrer-Policy: no-referrer` on
+sensitive pages: payload redaction cannot change the browser's Referer headers
+on script loads, links or beacons.
+
+The script form accepts `data-redact-paths="false"` and
+`data-exclude-paths="/reset-password/*, /private/*"`. The browser global omits
+the optional agent-bus import; npm imports retain the optional bus.
 
 ```html
 <script

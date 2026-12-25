@@ -56,7 +56,11 @@ export function configFromScript(el: HTMLScriptElement | null): CollectorOptions
   const endpoint = el.getAttribute("data-endpoint");
   if (!siteKey || !endpoint) return undefined;
   const track = parseTrack(el.getAttribute("data-track"));
-  return track ? { siteKey, endpoint, track } : { siteKey, endpoint };
+  const options: CollectorOptions = track ? { siteKey, endpoint, track } : { siteKey, endpoint };
+  if (el.getAttribute("data-redact-paths") === "false") options.redactPaths = false;
+  const exclude = el.getAttribute("data-exclude-paths");
+  if (exclude) options.excludePaths = exclude.split(",").map((path) => path.trim()).filter(Boolean);
+  return options;
 }
 
 let auto: Collector | undefined;
@@ -81,6 +85,7 @@ function autoInit(): void {
 autoInit();
 
 export { createCollector };
+export { redactPath, redactUrl } from "./paths.ts";
 export type { Collector, CollectorOptions, TrackConfig };
 
 /** The auto-initialised collector, if `data-site`/`data-endpoint` were present. */
