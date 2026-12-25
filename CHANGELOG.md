@@ -14,19 +14,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+### Added
+
+- `excludePaths` (`data-exclude-paths="/a/*, /b/*"`): pages on which nothing is sent. It is checked at every send, so it also holds after in-app navigation, and a later page sends only the excluded page's origin as its referrer.
+- `redactPaths` (`data-redact-paths="false"`): `true` by default; a function replaces the rule, `false` turns it off. If the function throws, that event is not sent.
+- Exports `redactPath`, `redactUrl`, `isPathExcluded` and `SECRET_WORDS`.
+
 ### Security
 
-- Redact event paths, host route patterns and referrer addresses by default.
-  Add configurable replacement/opt-out and path exclusions checked at every
-  send, including retries after SPA navigation. A failing policy sends no raw
-  fallback. Keep real path comparisons for view identity. Browser globals omit
-  the optional agent-bus import; npm keeps it.
-  Excluded referrers retain only their origin on later allowed pages. Exclusions
-  check raw/decoded forms, ignore case/trailing slashes and cover wildcard roots.
-
+- **Secrets in page addresses are no longer sent.** Sites put one-time secrets in the path itself, such as `/reset-password/{token}`. A path part that follows a word like `reset-password`, `invite` or `verify`, that looks random, or that holds an email address is now replaced by `:token` in every event and route pattern. The referrer is sent as scheme, host and redacted path; its query string, fragment and user name are dropped.
+  - **What to do:** upgrade. If your site has addresses the rule cannot recognise (random codes made only of lower-case letters, or shorter than 12 characters, with no telling word before them), list them in `excludePaths`. Set `Referrer-Policy: no-referrer` on pages with a secret in the address.
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.
 
 ### Changed
+
+- **BREAKING: a sent path can differ from the address bar.** `/users/550e8400-e29b-41d4-a716-446655440000` is sent as `/users/:token`. Plain numbers and ordinary words are unchanged. Views are still counted per real address. Nothing to do unless your reports need the full address; then pass your own `redactPaths` function.
+- The script-tag file no longer contains the optional agent-bus import, which a browser cannot resolve. The npm build keeps it.
 
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
