@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Tests: this package now runs the collector and address tables of `fancy-conformance` 0.70.0 (dev-only), 104 rows. The PHP and Python servers run the same address table. No runtime change; nothing to do.
+
 ## [0.5.0] - 2026-12-25
 
 ### Added

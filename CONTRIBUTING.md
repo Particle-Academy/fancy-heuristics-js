@@ -16,6 +16,13 @@ npm run lint    # tsc --noEmit && eslint .
 
 Tests live in `tests/` (`*.test.ts`, with a DOM helper in `tests/dom.ts`).
 
+`tests/conformance.test.ts` runs the shared collector and address tables of
+[`fancy-conformance`](https://github.com/Particle-Academy/fancy-conformance)
+from the installed dev dependency; the PHP and Python servers run the same
+address table. A behaviour change lands there first. Move `PINNED_SUITE_VERSION`
+and the range in `package.json` together. The table's browser rows run over DOM
+shims, not in a browser.
+
 ## Invariants
 
 These are promises the README makes to consumers; keep them true.
