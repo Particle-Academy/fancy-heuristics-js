@@ -23,7 +23,7 @@ import { h, type FakeElement } from "./dom.ts";
  */
 
 /** Moved deliberately, with the range in package.json. A pin that follows disk asserts nothing. */
-const PINNED_SUITE_VERSION = "0.70.0";
+const PINNED_SUITE_VERSION = "0.71.0";
 
 type Any = any; // rows are JSON
 
