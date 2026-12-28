@@ -78,7 +78,7 @@
         }
     },
     "devDependencies": {
-        "@particle-academy/fancy-conformance": "^0.71.0",
+        "@particle-academy/fancy-conformance": "^0.72.0",
         "@types/node": "^22",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.4",

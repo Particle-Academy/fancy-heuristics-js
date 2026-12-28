@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Tests: the fancy-conformance pin moved from 0.71.0 to 0.72.0 (dev-only). No runtime change; nothing to do.
 - Tests: the fancy-conformance pin moved from 0.70.0 to 0.71.0 (dev-only). No runtime change; nothing to do.
 - Tests: this package now runs the collector and address tables of `fancy-conformance` 0.70.0 (dev-only), 104 rows. The PHP and Python servers run the same address table. No runtime change; nothing to do.
 
