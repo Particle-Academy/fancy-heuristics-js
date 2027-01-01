@@ -7,6 +7,7 @@
  */
 import { tapAgentActivity } from "./agent.ts";
 import { EventBuffer } from "./buffer.ts";
+import { isPathExcluded, redactPath, redactUrl } from "./paths.ts";
 import { buildContext } from "./context.ts";
 import {
   buildClick,
@@ -43,6 +44,13 @@ export function createCollector(opts: CollectorOptions): Collector {
   const pointerThrottleMs = opts.pointerThrottleMs ?? DEFAULT_POINTER_THROTTLE_MS;
   const scrollThrottleMs = opts.scrollThrottleMs ?? DEFAULT_SCROLL_THROTTLE_MS;
 
+  const redact = (value: string): string => {
+    const safe = opts.redactPaths === false ? value : typeof opts.redactPaths === "function" ? opts.redactPaths(value) : redactPath(value);
+    if (typeof safe !== "string") throw new TypeError("A path policy must return a string.");
+    return safe;
+  };
+  const excluded = (value: string): boolean => isPathExcluded(value, opts.excludePaths);
+
   const sessionId = resolveSessionId();
   // Once-per-session acquisition/audience context — built here so a non-browser
   // context degrades to `undefined`. Attached to the first batch only (buffer).
@@ -52,6 +60,18 @@ export function createCollector(opts: CollectorOptions): Collector {
     endpoint: opts.endpoint,
     sessionId,
     ...(context !== undefined ? { context } : {}),
+    prepare(batch) {
+      if (excluded(path())) return undefined;
+      if (batch.context?.referrer === undefined) return batch;
+      let excludedReferrer = false;
+      const referrer = redactUrl(batch.context.referrer, (value) => {
+        if (excluded(value)) { excludedReferrer = true; return "/"; }
+        return opts.redactPaths === false ? value : redact(value);
+      });
+      const safe = { ...batch, context: { ...batch.context,
+        referrer: excludedReferrer ? referrer : opts.redactPaths === false ? batch.context.referrer : referrer } };
+      return excluded(path()) ? undefined : safe;
+    },
   });
 
   // ── runtime state ──────────────────────────────────────────────────────────
@@ -81,7 +101,11 @@ export function createCollector(opts: CollectorOptions): Collector {
   const vh = (): number =>
     typeof window !== "undefined" ? window.innerHeight || 0 : 0;
 
-  const emit = (e: HeuristicsEvent): void => buffer.add(e);
+  const emit = (e: HeuristicsEvent): void => {
+    if (excluded(path()) || excluded(e.path)) return;
+    try { buffer.add({ ...e, path: redact(e.path) }); }
+    catch { /* A failed policy discards this event, never a raw-path fallback. */ }
+  };
 
   // ── click delegation (single capture-phase listener) ────────────────────────
   const onClick = (ev: Event): void => {

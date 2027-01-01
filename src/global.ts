@@ -56,7 +56,12 @@ export function configFromScript(el: HTMLScriptElement | null): CollectorOptions
   const endpoint = el.getAttribute("data-endpoint");
   if (!siteKey || !endpoint) return undefined;
   const track = parseTrack(el.getAttribute("data-track"));
-  return track ? { siteKey, endpoint, track } : { siteKey, endpoint };
+  const redactPaths = el.getAttribute("data-redact-paths");
+  const excludePaths = el.getAttribute("data-exclude-paths");
+  return { siteKey, endpoint, ...(track ? { track } : {}),
+    ...(redactPaths === "false" ? { redactPaths: false } : {}),
+    ...(excludePaths ? { excludePaths: excludePaths.split(",").map((item) => item.trim()).filter(Boolean) } : {}) };
+
 }
 
 let auto: Collector | undefined;

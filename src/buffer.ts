@@ -18,6 +18,8 @@ export interface BufferOptions {
    * then dropped so later batches stay small. Omitted when undefined.
    */
   context?: SessionContext;
+  /** Last privacy boundary; undefined discards this batch. */
+  prepare?: (batch: CollectBatch) => CollectBatch | undefined;
   /** Transport. Defaults to sendBeacon → fetch. */
   send?: SendFn;
 }
@@ -28,6 +30,7 @@ export class EventBuffer {
   private readonly url: string;
   private readonly sessionId: string;
   private readonly send: SendFn;
+  private readonly prepare: BufferOptions["prepare"];
   /** Pending once-per-session context; cleared after the first successful send. */
   private context: SessionContext | undefined;
 
@@ -37,6 +40,7 @@ export class EventBuffer {
     this.sessionId = opts.sessionId;
     this.context = opts.context;
     this.send = opts.send ?? defaultSend;
+    this.prepare = opts.prepare;
   }
 
   /** Queue one event for the next flush. */
@@ -60,13 +64,22 @@ export class EventBuffer {
    */
   flush(): void {
     if (this.events.length === 0) return;
-    const batch: CollectBatch = {
+    let batch: CollectBatch = {
       siteKey: this.siteKey,
       sessionId: this.sessionId,
       events: this.events,
     };
     // Attach the once-per-session context to the first batch only.
     if (this.context !== undefined) batch.context = this.context;
+    if (this.prepare) {
+      try {
+        const safe = this.prepare(batch);
+        if (safe === undefined) { this.events = []; this.context = undefined; return; }
+        batch = safe;
+      } catch {
+        this.events = []; this.context = undefined; return;
+      }
+    }
     const body = JSON.stringify(batch);
     const ok = this.send(this.url, body);
     if (ok) {

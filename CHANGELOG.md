@@ -14,6 +14,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 0.2.2 — 2027-01-01
+
+### Security
+- Collected page addresses and referrers could contain secrets. Sent paths now
+  use the shared redaction rule by default; referrers omit credentials, queries
+  and fragments. Excluded pages send no batch, including after navigation, and
+  a failed host policy never sends the raw address.
+  **Consumer action:** upgrade; reports may group redacted paths. Use
+  `excludePaths` for sensitive pages, especially short random codes without a
+  recognizable context, and `Referrer-Policy: no-referrer` on those pages.
+  `redactPaths: false` deliberately restores the old behavior; a function can
+  supply the host's rule. No wire-format or consent-default changes.
+
+
+
 ## [0.2.1] — 2026-07-29
 
 ### Security

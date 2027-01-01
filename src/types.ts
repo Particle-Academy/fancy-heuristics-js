@@ -95,6 +95,10 @@ export interface TrackConfig {
 }
 
 export interface CollectorOptions {
+  /** Redact sent addresses by default; false opts out, a function replaces the rule. */
+  redactPaths?: boolean | ((path: string) => string);
+  /** Exact paths or prefixes ending in *, checked at every send. */
+  excludePaths?: readonly string[];
   /** Identifies the site to the ingestion endpoint. */
   siteKey: string;
   /** Base URL, e.g. "https://host/heuristics". `/collect` is appended on flush. */

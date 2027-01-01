@@ -7,6 +7,7 @@
  * for the `useHeuristics` hook, or load `dist/fancy-heuristics.global.min.js`
  * for a `<script>`-tag auto-init.
  */
+export { redactPath, redactUrl, isPathExcluded } from "./paths.ts";
 export { createCollector, describeTarget } from "./collector.ts";
 export {
   buildPageview,
